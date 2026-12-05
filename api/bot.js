@@ -1,4 +1,4 @@
-const bot = require('../bot');
+const { bot } = require('../bot');
 
 module.exports = async (req, res) => {
   const send = (statusCode, body, contentType = 'application/json') => {

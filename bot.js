@@ -755,4 +755,4 @@ process.once('SIGTERM', () => {
 });
 }
 
-module.exports = bot;
+module.exports = { bot };
