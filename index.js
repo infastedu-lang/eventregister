@@ -3,7 +3,7 @@ const botHandler = require('./api/bot');
 module.exports = (req, res) => {
   const requestPath = new URL(req.url, 'https://eventregister.local').pathname;
 
-  if (requestPath === '/api/bot') {
+  if (requestPath === '/api/bot' || (requestPath === '/' && req.method === 'GET')) {
     return botHandler(req, res);
   }
 

@@ -1,6 +1,8 @@
 const { bot } = require('../bot');
 
 module.exports = async (req, res) => {
+  console.info('Telegram webhook endpoint request:', req.method, req.url);
+
   const send = (statusCode, body, contentType = 'application/json') => {
     res.statusCode = statusCode;
     res.setHeader('Content-Type', contentType);
@@ -9,13 +11,16 @@ module.exports = async (req, res) => {
 
   try {
     if (req.method === 'GET') {
-      const host = process.env.VERCEL_URL || req.headers.host;
+      const host = process.env.VERCEL_PROJECT_PRODUCTION_URL
+        || process.env.VERCEL_URL
+        || req.headers.host;
       if (!host) {
         return send(500, { error: 'Vercel deployment URL topilmadi.' });
       }
 
       const webhookUrl = `https://${host}/api/bot`;
       await bot.telegram.setWebhook(webhookUrl);
+      console.info('Telegram webhook registered:', webhookUrl);
       return send(200, { ok: true, webhook: webhookUrl });
     }
 
