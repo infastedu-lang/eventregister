@@ -25,7 +25,11 @@ if (!BOT_TOKEN || !ADMIN_GROUP_ID) {
 
 const bot = new Telegraf(BOT_TOKEN);
 
-const DATA_FILE = path.join(__dirname, 'data.json');
+// Vercel's deployment filesystem is read-only. /tmp avoids crashing the
+// function, though it is temporary and must not be used as durable storage.
+const DATA_FILE = process.env.VERCEL
+  ? path.join('/tmp', 'eventregister-data.json')
+  : path.join(__dirname, 'data.json');
 const userSessions = new Map();
 
 // ==========================================
