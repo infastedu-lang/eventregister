@@ -19,7 +19,8 @@ const ADMIN_IDS = (process.env.ADMIN_IDS || '')
 
 if (!BOT_TOKEN || !ADMIN_GROUP_ID) {
   console.error('❌ BOT_TOKEN yoki ADMIN_GROUP_ID topilmadi!');
-  process.exit(1);
+  if (require.main === module) process.exit(1);
+  throw new Error('BOT_TOKEN va ADMIN_GROUP_ID environment variablelari kerak.');
 }
 
 const bot = new Telegraf(BOT_TOKEN);
@@ -731,6 +732,7 @@ bot.catch((error, ctx) => {
 // 13. BOTNI ISHGA TUSHIRISH
 // ==========================================
 
+if (require.main === module) {
 bot.launch()
   .then(() => {
     console.log('🚀 INFAST EVENT BOT ISHGA TUSHDI!');
@@ -747,3 +749,6 @@ process.once('SIGINT', () => {
 process.once('SIGTERM', () => {
   bot.stop('SIGTERM');
 });
+}
+
+module.exports = bot;
